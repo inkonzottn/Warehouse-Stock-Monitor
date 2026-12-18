@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warehouse Stock Monitor</title>
+    <script src="js/app.js" defer></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <input type="search" id="searchInput" placeholder="Пошук за назвою">
+
+    <details id="categoryFilter">
+        <summary>Категорії (<span id="categoryCount">усі</span>)</summary>
+        <div id="categoryOptions"></div>
+    </details>
+
+    <details id="categorySort">
+        <summary>Сортування (<span id="sortName">-</span>)</summary>
+        <div id="sortOptions">
+            <label style="display: block;"><input type="radio" name="sort" value=""> - </label>
+            <label style="display: block;"><input type="radio" name="sort" value="price-desc"> Ціна ↓</label>
+            <label style="display: block;"><input type="radio" name="sort" value="price-asc"> Ціна ↑</label>
+            <label style="display: block;"><input type="radio" name="sort" value="stock-desc"> Залишок ↓</label>
+            <label style="display: block;"><input type="radio" name="sort" value="stock-asc"> Залишок ↑</label>
+        </div>
+    </details>
+
+    <p>Кількість товарів: <span id="summaryCount">0</span></p>
+    <p>Товари, що потребують дозамовлення: <span id="summaryReorder">0</span></p>
+    <p>Вартість запасів: <span id="summaryValue">0.00</span></p>
+
+    <p id="statusMessage" hidden></p>
+
+    <table id="productTable" border="1">
+        <thead>
+            <tr>
+                <th>Назва</th>
+                <th>Категорія</th>
+                <th>Постачальник</th>
+                <th>Ціна</th>
+                <th>Залишок</th>
+                <th>Статус</th>
+            </tr>
+        </thead>
+        <tbody id="productsTableBody">
+            
+        </tbody>
+</body>
+</html>
