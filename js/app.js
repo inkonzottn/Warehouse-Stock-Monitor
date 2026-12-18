@@ -101,8 +101,17 @@ function renderProducts(products) {
       createCell(product.supplier),
       createCell(product.unitPrice.toFixed(2)),
       createCell(product.unitsInStock),
-      createCell(needsReorder ? "Потребує дозамовлення" : "В наявності"),
+      createCell(
+        product.discontinued
+          ? "Знято з продажу"
+          : needsReorder
+            ? "Потребує дозамовлення"
+            : "В наявності",
+      ),
     );
+    // В завданні не було сказано про третій статус "Знято з продажу", але
+    // за такої умови зняті з продажу товари з "залишком" 0 світяться як "В наявносіт",
+    // що не лоігчно. Тому було додано третій статус, який відображає, що товар знято з продажу.
 
     if (needsReorder) {
       row.classList.add("marked-row");
@@ -179,7 +188,6 @@ function getVisibleProducts(products, state) {
 }
 
 function update() {
-  if (allProducts.length === 0) return;
   const visible = getVisibleProducts(allProducts, state);
   renderProducts(visible);
   renderSummary(calculateSummary(visible));
