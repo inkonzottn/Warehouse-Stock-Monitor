@@ -1,15 +1,282 @@
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f6f7f9;
+  --color-text: #1b1f24;
+  --color-text-muted: #5c6670;
+  --color-border: #d9dde2;
+  --color-accent: #1f6feb;
+  --color-accent-soft: #e8f0fe;
+  --color-error: #b00020;
+
+  --font-family:
+    system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-size-base: 1rem;
+  --font-size-small: 0.875rem;
+  --font-size-title: 1.5rem;
+  --font-size-summary: 1.5rem;
+  --font-weight-normal: 400;
+  --font-weight-bold: 600;
+  --line-height: 1.5;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --radius: 6px;
+  --page-max-width: 1100px;
+}
+
 *,
 *::before,
 *::after {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
-.marked-row {
-    background-color: #cfcfcf;
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0 auto;
+  padding: var(--space-4);
+  max-width: var(--page-max-width);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height);
+}
+
+h1 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-title);
+  line-height: 1.2;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* пошук, фільтр, сортування */
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.search-field {
+  position: relative;
+  grid-column: 1 / -1;
+}
+
+.search-icon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--space-3);
+  width: 1rem;
+  height: 1rem;
+  margin: auto 0;
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.search-field input[type="search"] {
+  padding-left: calc(var(--space-3) + 1.5rem);
+}
+
+input[type="search"],
+.dropdown summary {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+input[type="search"]:focus-visible,
+.dropdown summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/* випадаючі списки */
+.dropdown {
+  position: relative;
+}
+
+.dropdown summary {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+
+.dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.dropdown summary::after {
+  content: "▾";
+  color: var(--color-text-muted);
+}
+
+.dropdown[open] summary {
+  border-color: var(--color-accent);
+}
+
+.dropdown-panel {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  z-index: 10;
+  min-width: 100%;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--space-4));
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.dropdown-end .dropdown-panel {
+  left: auto;
+  right: 0;
+}
+
+.dropdown-panel label {
+  display: block;
+  padding: var(--space-1) 0;
+  cursor: pointer;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-accent);
+}
+
+/* підсумки */
+.summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+}
+
+.summary-item {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.summary-item dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.summary-item dd {
+  margin: 0;
+  font-size: var(--font-size-summary);
+  font-weight: var(--font-weight-bold);
+}
+
+/* статус завантаження / помилка */
+#statusMessage {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
 }
 
 #statusMessage.error {
-  color: #b00020;
+  color: var(--color-error);
+  font-weight: var(--font-weight-bold);
+}
+
+/* таблиця */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+th {
+  background: var(--color-surface);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+th:nth-child(4),
+th:nth-child(5),
+td:nth-child(4),
+td:nth-child(5) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+td:nth-child(6) {
+  white-space: nowrap;
+}
+
+.marked-row {
+  background: var(--color-accent-soft);
+}
+
+.marked-row td:nth-child(6) {
+  color: var(--color-accent);
+  font-weight: var(--font-weight-bold);
+}
+
+/* планшет і ПК */
+@media (min-width: 768px) {
+  body {
+    padding: var(--space-5);
+  }
+
+  .controls {
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .search-field {
+    grid-column: auto;
+  }
+
+  .dropdown summary {
+    min-width: 12rem;
+  }
+
+  .summary {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

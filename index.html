@@ -1,50 +1,101 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Warehouse Stock Monitor</title>
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Монітор складських залишків</title>
+    <link rel="stylesheet" href="css/style.css" />
     <script src="js/app.js" defer></script>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <input type="search" id="searchInput" placeholder="Пошук за назвою">
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Монітор складських залишків</h1>
+    </header>
 
-    <details id="categoryFilter">
-        <summary>Категорії (<span id="categoryCount">усі</span>)</summary>
-        <div id="categoryOptions"></div>
-    </details>
-
-    <details id="categorySort">
-        <summary>Сортування (<span id="sortName">-</span>)</summary>
-        <div id="sortOptions">
-            <label style="display: block;"><input type="radio" name="sort" value=""> - </label>
-            <label style="display: block;"><input type="radio" name="sort" value="price-desc"> Ціна ↓</label>
-            <label style="display: block;"><input type="radio" name="sort" value="price-asc"> Ціна ↑</label>
-            <label style="display: block;"><input type="radio" name="sort" value="stock-desc"> Залишок ↓</label>
-            <label style="display: block;"><input type="radio" name="sort" value="stock-asc"> Залишок ↑</label>
+    <main>
+      <section class="controls" aria-label="Пошук, фільтр і сортування">
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-4-4"></path>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Пошук за назвою"
+            aria-label="Пошук за назвою"
+          />
         </div>
-    </details>
 
-    <p>Кількість товарів: <span id="summaryCount">0</span></p>
-    <p>Товари, що потребують дозамовлення: <span id="summaryReorder">0</span></p>
-    <p>Вартість запасів: <span id="summaryValue">0.00</span></p>
+        <details id="categoryFilter" class="dropdown">
+          <summary>Категорії (<span id="categoryCount">усі</span>)</summary>
+          <div id="categoryOptions" class="dropdown-panel"></div>
+        </details>
 
-    <p id="statusMessage" hidden></p>
+        <details id="categorySort" class="dropdown dropdown-end">
+          <summary>Сортування</summary>
+          <div id="sortOptions" class="dropdown-panel">
+            <label
+              ><input type="radio" name="sort" value="" checked /> Без
+              сортування</label
+            >
+            <label
+              ><input type="radio" name="sort" value="price-desc" /> Ціна
+              ↓</label
+            >
+            <label
+              ><input type="radio" name="sort" value="price-asc" /> Ціна
+              ↑</label
+            >
+            <label
+              ><input type="radio" name="sort" value="stock-desc" /> Залишок
+              ↓</label
+            >
+            <label
+              ><input type="radio" name="sort" value="stock-asc" /> Залишок
+              ↑</label
+            >
+          </div>
+        </details>
+      </section>
 
-    <table id="productTable" border="1">
-        <thead>
+      <section aria-label="Підсумки">
+        <dl class="summary">
+          <div class="summary-item">
+            <dt>Кількість товарів</dt>
+            <dd id="summaryCount">0</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Потребують дозамовлення</dt>
+            <dd id="summaryReorder">0</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Вартість залишків</dt>
+            <dd id="summaryValue">0.00</dd>
+          </div>
+        </dl>
+      </section>
+
+      <p id="statusMessage" role="status" hidden></p>
+
+      <div class="table-wrap">
+        <table id="productTable">
+          <caption class="visually-hidden">
+            Товари складу
+          </caption>
+          <thead>
             <tr>
-                <th>Назва</th>
-                <th>Категорія</th>
-                <th>Постачальник</th>
-                <th>Ціна</th>
-                <th>Залишок</th>
-                <th>Статус</th>
+              <th scope="col">Назва</th>
+              <th scope="col">Категорія</th>
+              <th scope="col">Постачальник</th>
+              <th scope="col">Ціна</th>
+              <th scope="col">Залишок</th>
+              <th scope="col">Статус</th>
             </tr>
-        </thead>
-        <tbody id="productsTableBody">
-            
-        </tbody>
-</body>
+          </thead>
+          <tbody id="productsTableBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </body>
 </html>
