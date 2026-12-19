@@ -12,12 +12,12 @@ ORDER BY
 
 -- 2.  Назва товару і назва категорії для всіх товарів категорії Seafood.
 SELECT
-    p.ProductName
+    p.ProductName, c.CategoryName
 FROM
     Products as p
     JOIN Categories as c ON p.CategoryID = c.CategoryID
 WHERE
-    c.CategoryName = 'Seafood'
+    c.CategoryName = 'Seafood';
 
 -- 3.  Назва товару, назва категорії, назва і країна постачальника для товарів, що потребують дозамовлення за правилом з розділу 3.
 SELECT
@@ -31,4 +31,4 @@ FROM
     JOIN Suppliers as s ON p.SupplierID = s.SupplierID
 WHERE
     p.Discontinued = 0
-    AND p.UnitsInStock <= p.ReorderLevel
+    AND p.UnitsInStock <= p.ReorderLevel;

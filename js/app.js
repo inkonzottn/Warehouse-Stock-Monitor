@@ -1,5 +1,7 @@
 const BASE_URL = "https://services.odata.org/V4/Northwind/Northwind.svc";
 
+const REQUEST_TIMEOUT_MS = 10000;
+
 const tableBody = document.querySelector("#productsTableBody");
 
 const categoryOptions = document.querySelector("#categoryOptions");
@@ -38,9 +40,16 @@ class Product {
   }
 }
 
+function getStatusText(product) {
+  if (product.discontinued) return "Знято з продажу";
+  if (product.needsReorder()) return "Потребує дозамовлення";
+  return "В наявності";
+}
+
 async function fetchJson(url) {
   const response = await fetch(url, {
     headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
   if (!response.ok) {
     throw new Error(`HTTP ${response.status}: ${response.statusText} (${url})`);
@@ -101,17 +110,8 @@ function renderProducts(products) {
       createCell(product.supplier),
       createCell(product.unitPrice.toFixed(2)),
       createCell(product.unitsInStock),
-      createCell(
-        product.discontinued
-          ? "Знято з продажу"
-          : needsReorder
-            ? "Потребує дозамовлення"
-            : "В наявності",
-      ),
+      createCell(getStatusText(product)),
     );
-    // В завданні не було сказано про третій статус "Знято з продажу", але
-    // за такої умови зняті з продажу товари з "залишком" 0 світяться як "В наявносіт",
-    // що не лоігчно. Тому було додано третій статус, який відображає, що товар знято з продажу.
 
     if (needsReorder) {
       row.classList.add("marked-row");
@@ -132,7 +132,6 @@ function renderCategoryFilter(categories) {
     checkbox.value = CategoryName;
 
     label.append(checkbox, ` ${CategoryName}`);
-    label.style.display = "block";
     categoryOptions.appendChild(label);
   });
 }
@@ -188,6 +187,7 @@ function getVisibleProducts(products, state) {
 }
 
 function update() {
+  if (allProducts.length === 0) return;
   const visible = getVisibleProducts(allProducts, state);
   renderProducts(visible);
   renderSummary(calculateSummary(visible));
@@ -238,10 +238,7 @@ async function init() {
     hideStatus();
   } catch (err) {
     console.error("Помилка завантаження:", err);
-    showStatus(
-      "Не вдалося завантажити дані. Перевірте з'єднання та спробуйте ще раз.",
-      true,
-    );
+    showStatus("Не вдалося завантажити дані. Спробуйте пізніше.", true);
   }
 }
 
